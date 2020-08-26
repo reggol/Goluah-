@@ -2088,6 +2088,8 @@ void CBattleTask::Atari(DWORD a_id,DWORD k_id,MY2DVECTOR &kas_point)
 			higaisya->ActionIDChanged(TRUE, TRUE);
 			higaisya->Message(GOBJMSG_ACTION);
 		}
+        //なぜこの関数がない
+        pdat->gauge = min(pdat->gauge + 0.01, (double)pdat->gaugemax);
 		//攻撃が当たったことを攻撃したやつに通知
 		attacker->Message(GOBJMSG_TOUCHB,TRUE);
 	}
@@ -2158,6 +2160,8 @@ void CBattleTask::Atari(DWORD a_id,DWORD k_id,MY2DVECTOR &kas_point)
 			higaisya->ActionIDChanged(TRUE,TRUE);
 			higaisya->Message(GOBJMSG_ACTION);
 		}
+        //なぜこの関数がない
+        pdat->gauge = min(pdat->gauge + 0.005, (double)pdat->gaugemax);
 		//攻撃が当たったことを攻撃したやつに通知
 		attacker->Message(GOBJMSG_TOUCHB,FALSE);
 	}
