@@ -131,7 +131,7 @@ protected:
 	LPDIRECT3DTEXTURE8 tex_fb;
 
 	//! リプレイ保存ファイルデータ
-	CFile RepFile;
+	std::ofstream RepFile;
 
 	//! 前回プレイ時の勝利チーム。
 	static BYTE game_winner;

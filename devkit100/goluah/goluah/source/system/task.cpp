@@ -85,14 +85,6 @@ void CTaskManager::Execute(DWORD time)
 	std::list<TaskList::iterator>::iterator idl,idl_ed;
 	CTaskBase *delTgt;
 
-	#ifdef ARRAYBOUNDARY_DEBUG
-	if(!AfxCheckMemory()){
-		g_system.LogErr(_T("AfxCheckMemory() failed"));
-		g_system.NotifyExcption();
-		return;
-	}
-	#endif
-
 	//通常タスクExecute
 	i = tasks.begin();
 	ied = tasks.end();
