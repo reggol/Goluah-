@@ -190,7 +190,7 @@ void CTitle::Draw()
 		case DIFF_EASY		:_tcscpy(&msg[strlen(msg)],_T("150円引き"));break;
 		case DIFF_NORMAL	:_tcscpy(&msg[strlen(msg)],_T("標準"));break;
 		case DIFF_HARD		:_tcscpy(&msg[strlen(msg)],_T("パパ特盛り"));break;
-		case DIFF_VERYHARD	:_tcscpy(&msg[strlen(msg)],_T("素人にはお勧めできない"));break;
+		case DIFF_VERYHARD	:_tcscpy(&msg[strlen(msg)],_T("素人にはお薦め出来ない"));break;
 		case DIFF_SUPERHARD	:_tcscpy(&msg[strlen(msg)],_T("殺伐"));break;
 		case DIFF_ULTRAHARD	:_tcscpy(&msg[strlen(msg)],_T("刺すか刺されるか"));break;
 		case DIFF_LIMITERCUT:_tcscpy(&msg[strlen(msg)],_T("ぶち切れ"));break;
