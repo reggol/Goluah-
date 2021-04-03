@@ -2131,6 +2131,7 @@ BOOL CTConditionSelecter::Execute(DWORD time)
 				Change(TRUE);
 			}
 			else if (key&(KEYSTA_BA2 | KEYSTA_BB2)){//決定
+				Check();
 				m_state = CTCoS_Execute;
 			}
 		}break;
@@ -2164,7 +2165,6 @@ void CTConditionSelecter::Change(BOOL key)
 	{
 		m_type += key ? 1 : -1;
 		m_type = (m_type+3-1)%3 +1;
-		Check();
 		return;
 	}
 	//制限時間変更
@@ -2172,7 +2172,6 @@ void CTConditionSelecter::Change(BOOL key)
 	{
 		m_limit_time_index += key ? 1 : -1;
 		m_limit_time_index = (m_limit_time_index+5)%5 ;
-		Check();
 		return;
 	}
 
@@ -2203,8 +2202,6 @@ void CTConditionSelecter::Change(BOOL key)
 			m_assign[sel1][sel2] += key ? 1 : -1;
 		}
 	}
-
-	Check();
 }
 
 
@@ -2308,58 +2305,60 @@ void CTConditionSelecter::Draw()
 void CTConditionSelecter::Check()
 {
 	m_ok=TRUE;
-	int i,j;
+
+	//プレイヤーが重複していないか？
+	if (CTCoS_BattleType == m_selected && TAISENKEISIKI_GOCYAMAZE == m_type) {	//GOCYAMAZE以外→GOCYAMAZEに変更時
+		for (int i = 0; i < 2; i++) {
+			BOOL isFound[MAXNUM_KEYI];
+			std::fill_n(isFound, MAXNUM_KEYI, FALSE);
+
+			for (int j = 0; j < MAXNUM_TEAM; j++) {
+				BYTE player = m_assign[i][j];
+				if (MAXNUM_KEYI > player) {
+					if (isFound[player] == FALSE) {
+						isFound[player] = TRUE;
+					}
+					else {
+						m_assign[i][j] = CASSIGN_NONE;
+			}
+		}
+		}
+	}
+	}
+	else if (CTCoS_Time < m_selected && CTCoS_OK > m_selected) {	//assign変更時
+		//直前に変更した場所は優先して残す
+		const BYTE team = (m_selected - CTCoS_Team1_1) / MAXNUM_TEAM;
+		const BYTE num = (m_selected - CTCoS_Team1_1) % MAXNUM_TEAM;
+		const BYTE player = m_assign[team][num];
+
+		if (MAXNUM_KEYI > player) {	//PLAYERでなければ処理不要
+			for (int i = 0; i < 2; i++) {
+				for (int j = 0; j < MAXNUM_TEAM; j++) {
+					if (player == m_assign[i][j]) {
+						if (team == i) {
+							if (TAISENKEISIKI_GOCYAMAZE == m_type && num != j) {
+								m_assign[i][j] = CASSIGN_NONE;
+				}
+			}
+						else {
+							m_assign[i][j] = CASSIGN_NONE;
+			}
+		}
+	}
+				}
+			}
+			}
 
 	//すべてNONEになってないか？
-	BOOL ok;
-	for(i=0;i<2;i++){
-		ok=FALSE;
-		for(j=0;j<MAXNUM_TEAM;j++){
-			if(m_assign[i][j]!=CASSIGN_NONE){
-				ok=TRUE;
+	for (int i = 0; i < 2; i++) {
+		BOOL ok = FALSE;
+		for (int j = 0; j < MAXNUM_TEAM; j++) {
+			if (m_assign[i][j] != CASSIGN_NONE) {
+				ok = TRUE;
 			}
 		}
-		if(!ok){
-			_stprintf(m_str_error,_T("Error, All None"));
-			m_ok=FALSE;
-			return;
-		}
-	}
-
-	if(m_type==TAISENKEISIKI_GOCYAMAZE){
-		//プレイヤーが重複していないか？
-		int cnt;
-		for(int k=0;k<MAXNUM_KEYI;k++)
-		{
-			cnt=0;
-			for(i=0;i<2;i++){
-				for(j=0;j<MAXNUM_TEAM;j++){
-					if(m_assign[i][j]==k)cnt++;
-				}
-			}
-			if(cnt>1){
-				_stprintf(m_str_error,_T("Error, Player%d Duplication"),k+1);
-				m_ok=FALSE;
-				return;
-			}
-		}
-	}
-	else{
-		//1プレイヤーが2つのチームにまたがって配置されていないか？
-		BOOL belong[2];
-		for(int k=0;k<MAXNUM_KEYI;k++)
-		{
-			belong[0]=belong[1]=FALSE;
-			for(i=0;i<2;i++){
-				for(j=0;j<MAXNUM_TEAM;j++){
-					if(m_assign[i][j]==k)belong[i]=TRUE;
-				}
-			}
-			if(belong[0] && belong[1]){
-				_stprintf(m_str_error,_T("Error, Player%d is Betrayer"),k+1);//裏切り者ハケーン
-				m_ok=FALSE;
-				return;
-			}
+		if (!ok) {
+			m_assign[i][0] = CASSIGN_COM;	//COMを1人入れる
 		}
 	}
 }
