@@ -174,7 +174,7 @@ void CCharacterSelect::OnConditionDecided(CTConditionSelecter *pcsel)
 	g_battleinfo.Initialize();					//対戦情報初期化
 	g_battleinfo.SetBattleType(pcsel->m_type);	//対戦形式を設定
 	g_battleinfo.SetLimitTime(
-		pcsel->m_limit_time[pcsel->m_limit_time_index]);//制限時間を設定
+		pcsel->m_limit_time);//制限時間を設定
 
 	for(i=0;i<2;i++)
 	{
@@ -2000,8 +2000,7 @@ BYTE CTConditionSelecter::m_assign[2][MAXNUM_TEAM] =
 		{CASSIGN_COM, CASSIGN_NONE,CASSIGN_NONE}
 	};
 
-int CTConditionSelecter::m_limit_time_index = 1;
-int CTConditionSelecter::m_limit_time[5] = {40,60,99,120,-1};
+int CTConditionSelecter::m_limit_time = 99;
 
 //キー移動先一覧
 const CTConditionSelecter::CTConditionSelecter_Item_Goto CTConditionSelecter::m_item_dest_table[10] =
@@ -2124,11 +2123,8 @@ BOOL CTConditionSelecter::Execute(DWORD time)
 	case CTCoS_Selected:	// 項目選択中
 		{
 			DWORD key = g_input.GetAllKey();
-			if (key&(KEYSTA_ALEFT2 | KEYSTA_UP2)){//変更
-				Change(FALSE);
-			}
-			else if (key&(KEYSTA_ARIGHT2 | KEYSTA_DOWN2)){//変更
-				Change(TRUE);
+			if (key&(KEYSTA_ALEFT2 | KEYSTA_UP2 | KEYSTA_ARIGHT2 | KEYSTA_DOWN2)){//変更
+				Change(key);
 			}
 			else if (key&(KEYSTA_BA2 | KEYSTA_BB2)){//決定
 				Check();
@@ -2158,48 +2154,58 @@ BOOL CTConditionSelecter::Execute(DWORD time)
 }
 
 //設定変更
-void CTConditionSelecter::Change(BOOL key)
+void CTConditionSelecter::Change(DWORD key)
 {
 	//対戦形式変更
-	if(m_selected==0)
+	if(m_selected==CTCoS_BattleType)
 	{
-		m_type += key ? 1 : -1;
+		m_type += key&(KEYSTA_ARIGHT2 | KEYSTA_DOWN2) ? 1 : -1;
 		m_type = (m_type+3-1)%3 +1;
 		return;
 	}
 	//制限時間変更
-	else if(m_selected==1)
+	else if(m_selected==CTCoS_Time)
 	{
-		m_limit_time_index += key ? 1 : -1;
-		m_limit_time_index = (m_limit_time_index+5)%5 ;
+		const int time_old = m_limit_time;
+		if (key & KEYSTA_ARIGHT2) m_limit_time++;
+		if (key & KEYSTA_UP2) m_limit_time += 10;
+		if (key & KEYSTA_ALEFT2) m_limit_time--;
+		if (key & KEYSTA_DOWN2) m_limit_time -= 10;
+
+		if (m_limit_time > 99) {
+			m_limit_time = (time_old == 99) ? 0 : 99;
+		}
+		else if (m_limit_time < 0) {
+			m_limit_time = (time_old == 0) ? 99 : 0;
+		}
 		return;
 	}
 
-	int sel1 = (m_selected-2)/MAXNUM_TEAM;
-	int sel2 = (m_selected-2)%MAXNUM_TEAM;
+	const BYTE sel1 = (m_selected-CTCoS_Team1_1)/MAXNUM_TEAM;
+	const BYTE sel2 = (m_selected-CTCoS_Team1_1)%MAXNUM_TEAM;
 
 	if(m_assign[sel1][sel2]&CASSIGN_SPECIFIC){
 		switch(m_assign[sel1][sel2]){
 		case CASSIGN_COM:
-			m_assign[sel1][sel2] = key ? CASSIGN_NONE : MAXNUM_KEYI-1 ;
+			m_assign[sel1][sel2] = key&(KEYSTA_ARIGHT2 | KEYSTA_DOWN2) ? CASSIGN_NONE : MAXNUM_KEYI-1 ;
 			break;
 		case CASSIGN_NONE:
-			m_assign[sel1][sel2] = key ? 0 : CASSIGN_COM ;
+			m_assign[sel1][sel2] = key&(KEYSTA_ARIGHT2 | KEYSTA_DOWN2) ? 0 : CASSIGN_COM ;
 			break;
 		}
 	}
 
 	else{
 		//通常範囲を超えてしまう場合
-		if(m_assign[sel1][sel2]==0 && !key){
+		if(m_assign[sel1][sel2]==0 && key&(KEYSTA_ALEFT2 | KEYSTA_UP2) ){
 			m_assign[sel1][sel2] = CASSIGN_NONE;
 		}
-		else if(m_assign[sel1][sel2]==MAXNUM_KEYI-1 && key){
+		else if(m_assign[sel1][sel2]==MAXNUM_KEYI-1 && key&(KEYSTA_ARIGHT2 | KEYSTA_DOWN2)){
 			m_assign[sel1][sel2] = CASSIGN_COM;
 		}
 		//普通
 		else{
-			m_assign[sel1][sel2] += key ? 1 : -1;
+			m_assign[sel1][sel2] += key&(KEYSTA_ARIGHT2 | KEYSTA_DOWN2) ? 1 : -1;
 		}
 	}
 }
@@ -2238,8 +2244,8 @@ void CTConditionSelecter::Draw()
 				TxtCol(0),txt_xr,txt_yr,SYSBMPTXT_PROP);
 
 	//制限時間
-	if(m_limit_time[m_limit_time_index]>0)
-		_stprintf(tstr,_T("Time: %d"),m_limit_time[m_limit_time_index]);
+	if(m_limit_time>0)
+		_stprintf(tstr,_T("Time: %d"),m_limit_time);
 	else
 		_stprintf(tstr,_T("Time: -infinity-"));
 

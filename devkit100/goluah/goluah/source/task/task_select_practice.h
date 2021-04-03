@@ -38,7 +38,5 @@ public:
 	virtual void Draw();
 
 protected:
-	void Change(BOOL key);
-
-	static const int m_hp_ratio[5];				//80,100,10,30,50
+	void Change(DWORD key);
 };

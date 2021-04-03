@@ -454,7 +454,7 @@ protected:
 			return idx==m_selected ?
 			(m_state == CTCoS_Selected ? 0xFF00AA00 : 0xFF000000) : 0xFF777777;
 	}
-	virtual void  Change(BOOL key);
+	virtual void  Change(DWORD key);
 
 	enum CTConditionSelecter_Item
 	{
@@ -485,8 +485,7 @@ protected:
 
 	static BYTE m_type;						//gobject.h , TAISENKEISIKI_～参照 BYTEで足りる
 	static BYTE m_assign[2][MAXNUM_TEAM];	//割り当て
-	static int m_limit_time_index;			//↓のインデックス
-	static int m_limit_time[5];				//45,60,99,120,∞  ,  const
+	static int m_limit_time;				//制限時間
 
 	BOOL m_ok;
 	TCHAR m_str_error[128];

@@ -45,12 +45,6 @@ void CCharacterSelectPractice::CreateNextTask()
 }
 
 
-/*!
-*	暫定.
-*/
-
-const int CTConditionSelecterPractice::m_hp_ratio[5] = {80,100,10,30,50};
-
 void CTConditionSelecterPractice::Initialize()
 {
 	CTConditionSelecter::Initialize();
@@ -63,6 +57,7 @@ void CTConditionSelecterPractice::Initialize()
 				m_assign[j][i] = CASSIGN_STABLE;
 		}
 	}
+	m_limit_time = 99;
 }
 
 BOOL CTConditionSelecterPractice::Execute(DWORD time)
@@ -86,7 +81,7 @@ BOOL CTConditionSelecterPractice::Execute(DWORD time)
 
 	// 上書き
 	if (m_state == CTCoS_Hide && m_counter == 0){
-		g_battleinfo.SetLimitTime(m_hp_ratio[m_limit_time_index]);
+		g_battleinfo.SetLimitTime(m_limit_time+1);
 
 	}
 
@@ -127,7 +122,7 @@ void CTConditionSelecterPractice::Draw()
 				TxtCol(0),txt_xr,txt_yr,SYSBMPTXT_PROP);
 
 	//HP割合
-	_stprintf(tstr,_T("HP : %d%%"),m_hp_ratio[m_limit_time_index]);
+	_stprintf(tstr,_T("HP : %d%%"),m_limit_time+1);
 	g_system.DrawBMPTextEx(x+341.0f,y,0.0f,
 				tstr,
 				TxtCol(1),txt_xr,txt_yr,SYSBMPTXT_PROP);
@@ -184,27 +179,26 @@ void CTConditionSelecterPractice::Draw()
 	delete [] tstr;
 }
 
-void CTConditionSelecterPractice::Change(BOOL key)
+void CTConditionSelecterPractice::Change(DWORD key)
 {
-	if(m_selected>1)
+	if(m_selected>CTCoS_Time)
 	{
-		int sel1 = (m_selected-2)/MAXNUM_TEAM;
-		int sel2 = (m_selected-2)%MAXNUM_TEAM;
+		int sel1 = (m_selected-CTCoS_Team1_1)/MAXNUM_TEAM;
+		int sel2 = (m_selected-CTCoS_Team1_1)%MAXNUM_TEAM;
 
 		// Stable属性が使用可
 		if(m_assign[sel1][sel2]&CASSIGN_SPECIFIC){
 			switch(m_assign[sel1][sel2]){
 			case CASSIGN_COM:
-				m_assign[sel1][sel2] = key ? CASSIGN_STABLE : MAXNUM_KEYI-1 ;
+				m_assign[sel1][sel2] = key&(KEYSTA_ARIGHT2 | KEYSTA_DOWN2) ? CASSIGN_STABLE : MAXNUM_KEYI-1 ;
 				break;
 			case CASSIGN_NONE:
-				m_assign[sel1][sel2] = key ? 0 : CASSIGN_STABLE ;
+				m_assign[sel1][sel2] = key&(KEYSTA_ARIGHT2 | KEYSTA_DOWN2) ? 0 : CASSIGN_STABLE ;
 				break;
 			case CASSIGN_STABLE:
-				m_assign[sel1][sel2] = key ? CASSIGN_NONE : CASSIGN_COM ;
+				m_assign[sel1][sel2] = key&(KEYSTA_ARIGHT2 | KEYSTA_DOWN2) ? CASSIGN_NONE : CASSIGN_COM ;
 				break;
 			}
-			Check();
 			return;
 		}
 	}
