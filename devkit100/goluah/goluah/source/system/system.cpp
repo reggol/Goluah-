@@ -349,6 +349,12 @@ void CSystem::OnWMKeydown(WPARAM wp,LPARAM lp)
 	case VK_F6:SaveScreenShot();break;
 	//case VK_F7:sw_pause = !sw_pause;break;//戦闘タスクで操作
 	case VK_F8:ReturnTitle();break;
+	case VK_F12:
+		{
+			static BOOL isDbg = g_config.IsDebugMode();
+			isDbg = !isDbg;
+			g_config.SetDebugMode(isDbg);break;
+	}
 	}
 
 	if(!g_config.IsDebugMode())return;
