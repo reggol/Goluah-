@@ -130,11 +130,11 @@ BOOL CTBattlePause::Execute(DWORD time)
 		}
 		else if (key & KEYSTA_UP)
 		{
-			m_shiftY += 2;
+			m_shiftY += 4;
 		}
 		else if (key & KEYSTA_DOWN)
 		{
-			m_shiftY -= 2;
+			m_shiftY -= 4;
 		}
 
 		if (key & KEYSTA_BD2)
