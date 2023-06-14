@@ -98,8 +98,7 @@ void CTDemo::Initialize()
 
 void CTDemo::Terminate()
 {
-	if(select>=0)
-	story_selectflag += select_base + select;		// 選択フラグを更新
+	story_selectflag = select_base + select;		// 選択フラグを更新
 
 	CleanUp();
 	g_sound.BGMStop();
@@ -458,9 +457,6 @@ int CTDemo::InitDemoDat(TCHAR *filepath)
 				case 21://select_base
 					demodat[numevents].select_base = atoi(rstr);
 					break;
-				case 22://selectf
-					story_selectflag = atoi(rstr);
-					break;
 				}
 				strpos+=susumu;
 			}
@@ -550,16 +546,14 @@ DWORD CTDemo::GetGyoDemo(TCHAR *strin,TCHAR *strout,DWORD *susumu)
 			}
 		}
 		break;
-	case 's'://sound /3 -- spd /7  select /20 select_base /21 selectf /22
+	case 's'://sound /3 -- spd /7  select /20 select_base /21
 		if(strin[1]=='o' && strin[2]=='u' && strin[3]=='n' && strin[4]=='d'){
 			rval=3;i=5;}
 		else if(strin[1]=='p' && strin[2]=='d'){
 			rval=7;i=3;}
 		else if(strin[1]=='e' && strin[2]=='l' && strin[3]=='e' && strin[4]=='c' && strin[5]=='t'){
-			if (strncmp(strin + 6, _T("_base"), 5) == 0){
+			if (strcmp(strin + 6, _T("_base")) == 0){
 				rval=21;i=11;}
-			else if(strin[6]=='f'){
-				rval=22; i=7;}
 			else{
 				rval=20;i=6;}
 		}

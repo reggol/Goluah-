@@ -165,7 +165,7 @@ BOOL CTaskStoryMode::Execute(DWORD time)
 
 			if (ele_vs->nogameover)	// nogameoverなら処理をパス
 			{
-				story_selectflag += ele_vs->sel_shift + g_battleresult.GetWinner();
+				story_selectflag = ele_vs->sel_shift + g_battleresult.GetWinner();
 			} else {
 				//負けちゃってる
 				if(g_battleresult.GetWinner()){
