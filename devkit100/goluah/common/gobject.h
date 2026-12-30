@@ -1,4 +1,4 @@
-﻿/*=====================================================================================
+/*=====================================================================================
 
 Goluah!! Copyright (C) 2001-2004 aki, 2004-2016 At-sushi, 2014-2016 logger
 
@@ -1047,7 +1047,7 @@ struct CHARACTER_LOAD_OPTION
 	DWORD exclusive;	//!< 同時に指定できないほかのオプション
 	DWORD depends;		//!< 同時に指定されていなければならないほかのオプション
 	TCHAR name[64];		//!< オプション名
-	TCHAR point;			//!< オプション消費ポイント
+	char  point;		//!< オプション消費ポイント
 };
 
 #define CHARACTER_LOAD_OPTION_FACENUMBERMASK (0xF0000000)//!< ここのビットをface変更のために使用する
@@ -1072,7 +1072,7 @@ typedef DWORD (*PFUNC_CHARACTERINFO)(LPVOID);
 struct CDI_CHARACTERINFO
 {
 	DWORD system_version;				//!< システムのバージョン。（ver0.9以前は0がはいってるとおもます）
-	TCHAR dummy[28];						//!< 未使用
+	char dummy[28];						//!< 未使用
 	TCHAR name[32];						//!< ココに名前をコピーすること
 	DWORD caps;							//!< ここに情報を設定（ver0.9以降）
 	LPVOID dummy2[3];					//!< 未使用

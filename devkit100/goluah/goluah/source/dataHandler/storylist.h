@@ -57,8 +57,8 @@ public:
 		TCHAR brief[512];
 
 		//キャラクタ定義
-		int cnum;						//!< TCHAR指定数
-		int characters[MAXNUM_TEAM];	//!< TCHAR指定　(-1:userselect -2:指定なし)
+		int cnum;						//!< char指定数
+		int characters[MAXNUM_TEAM];	//!< char指定　(-1:userselect -2:指定なし)
 		int color[MAXNUM_TEAM];			//!< 色指定
 		DWORD option[MAXNUM_TEAM];		//!< オプション直接指定(userselect以外で有効)
 		StoryOptType opttype[MAXNUM_TEAM];//!< オプション指定フラグ(userselect以外で有効)

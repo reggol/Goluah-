@@ -150,7 +150,7 @@ LPDIRECTSOUNDBUFFER CDirectSound::CreateDSB(TCHAR *filename)
 	}
 
 	//ＷＡＶフォーマット情報を読み込む
-	if(mmioRead(hmfr,(TCHAR*)&wfmtx,sizeof(wfmtx)) != sizeof(wfmtx)){
+	if(mmioRead(hmfr,(char*)&wfmtx,sizeof(wfmtx)) != sizeof(wfmtx)){
 		mmioClose(hmfr,0);
 		return false;
 	}
@@ -175,7 +175,7 @@ LPDIRECTSOUNDBUFFER CDirectSound::CreateDSB(TCHAR *filename)
 
 	//メモリ割り当て　データを読み込む
 	BYTE *pBuffer = new BYTE[child.cksize];
-	if((DWORD)mmioRead(hmfr,(TCHAR*)pBuffer,child.cksize) != child.cksize){
+	if((DWORD)mmioRead(hmfr,(char*)pBuffer,child.cksize) != child.cksize){
 		mmioClose(hmfr,0);
 		delete [] pBuffer;
 		return(FALSE);

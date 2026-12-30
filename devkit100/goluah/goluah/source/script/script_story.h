@@ -94,15 +94,15 @@ public:
 	float ver;						//!<スクリプトのバージョン（-1:未設定）
 	TCHAR* title;					//!<ストーリータイトル
 	TCHAR* brief;					//!<ストーリー概要
-	TCHAR* icon;						//!<アイコンファイル名
+	TCHAR* icon;					//!<アイコンファイル名
 	TCHAR* preview;					//!<プレビューファイル名
 	int continue_num;				//!<コンティニュー可能回数(マイナスで∞)
 	int result_send;				//!<試合結果送信対象(マイナスで対象無し)
 	int result_key;					//!<試合結果送信時に付属させるキー番号
 
 	//キャラクタ定義
-	int cnum;						//!<TCHAR指定数
-	int characters[MAXNUM_TEAM];	//!<TCHAR指定　(-1:userselect -2:指定なし)
+	int cnum;						//!<char指定数
+	int characters[MAXNUM_TEAM];	//!<char指定　(-1:userselect -2:指定なし)
 	int color[MAXNUM_TEAM];			//!<色指定
 	DWORD option[MAXNUM_TEAM];		//!<オプション直接指定(userselect以外で有効)
 	StoryOptType opttype[MAXNUM_TEAM];	//!<オプション指定の種類(userselect以外で有効)

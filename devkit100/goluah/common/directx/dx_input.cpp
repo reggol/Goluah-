@@ -572,7 +572,7 @@ BOOL FAR CALLBACK CDirectInput::EnumGamePad(LPCDIDEVICEINSTANCE lpddi,LPVOID pvr
     unsigned long  Data1;
     unsigned short Data2;
     unsigned short Data3;
-    unsigned TCHAR  Data4[8];
+    unsigned char  Data4[8];
 	} GUID;*/
 
 	static std::vector<GUID> guid_list;

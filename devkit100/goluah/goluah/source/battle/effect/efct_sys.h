@@ -36,7 +36,7 @@ public:
 	BOOL DrawF();
 
 protected:
-	TCHAR round_number;
+	char round_number;
 	//t : 0～1
 	void DrawOneCharacter(float x,float y,TCHAR c,float t,float t2);
 };

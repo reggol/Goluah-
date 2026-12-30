@@ -336,7 +336,7 @@ public:
 	//操作・設定
 	virtual void SetRing(DWORD ringIndex);
 	virtual void SetCom(BOOL com);
-	virtual void SetKey(TCHAR idx);
+	virtual void SetKey(char idx);
 
 	virtual void Show(BOOL b);
 	virtual void Extend(float top,float bottom);	//!<領域拡大
@@ -348,7 +348,7 @@ protected:
 	CTCharacterSelectBeltState m_state;
 	DWORD m_ringIndex;						//!<リング名表示用
 	BOOL  m_com;							//!<コンピュータかどうか
-	TCHAR  m_current_key;					//!<現在有効なキー入力番号
+	char  m_current_key;					//!<現在有効なキー入力番号
 	
 	float m_given_top , m_given_bottom;
 };

@@ -48,7 +48,7 @@ void CYouWin::Initialize()
 	{
 		DWORD alt = OPT2ALT( g_battleinfo.GetCharacterOption(wt,j) );
 		TCHAR altstr[3]={'\0','\0'};
-		if(alt!=0)altstr[0]='a'+(TCHAR)alt-1;
+		if(alt!=0)altstr[0]='a'+(char)alt-1;
 		dir = g_charlist.GetCharacterDir(g_battleresult.GetCharacter(j));
 		_stprintf(filename,_T("%s\\face3%s"),dir,altstr);
 		_stprintf(palname,_T("%s\\pal%d"),dir,g_battleresult.GetColor(j));

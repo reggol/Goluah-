@@ -209,10 +209,10 @@ CStoryElement_Settings::CStoryElement_Settings()
 	result_send=-1;					//試合結果送信対象
 
 	//キャラクタ定義
-	cnum=0;							//TCHAR指定数
+	cnum=0;							//char指定数
 	for(int i=0;i<MAXNUM_TEAM;i++)
 	{
-		characters[i]=-2;			//TCHAR指定(-1:userselect -2:指定なし)
+		characters[i]=-2;			//char指定(-1:userselect -2:指定なし)
 		color[i]=-1;				//色指定
 		option[i]=0;				//オプション直接指定(userselect以外で有効)
 		opttype[i]=Opt_UserSelect;	//ランダム指定フラグ(userselect以外で有効)

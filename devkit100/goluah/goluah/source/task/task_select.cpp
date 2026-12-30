@@ -1583,9 +1583,9 @@ void CTCharacterSelectBelt::SetCom(BOOL com)
 	m_com = com;
 }
 
-void CTCharacterSelectBelt::SetKey(TCHAR idx)
+void CTCharacterSelectBelt::SetKey(char idx)
 {
-	TCHAR prev_key = m_current_key;
+	char prev_key = m_current_key;
 	m_current_key = idx;
 
 	if(prev_key != m_current_key){
