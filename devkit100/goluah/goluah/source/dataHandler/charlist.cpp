@@ -185,7 +185,6 @@ BOOL CCharacterList::VerifyCharacterDir(TCHAR *dir,DWORD ringindex)
 	FreeLibrary(hLib);
 	//構造体へデータコピー
 	CCL_CHARACTERINFO newitem;
-	ZeroMemory(&newitem,sizeof(CCL_CHARACTERINFO));
 	strcpy_s(newitem.dir  , dir);						// ここだけstrcpy_s対応、って…
 	_tcscpy(newitem.name , info.name);
 	newitem.ver = info.ver;
