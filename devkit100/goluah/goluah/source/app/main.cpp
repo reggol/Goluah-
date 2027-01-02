@@ -179,12 +179,11 @@ HWND CreateMyWindow(BOOL win)
     RegisterClassEx( &wc );
 
 	DWORD wstyle = WS_POPUP;
-	DWORD wsp_x=0,wsp_y=0;
+	RECT rc = { 0, 0, g_DISPLAYWIDTH, g_DISPLAYHEIGHT };
 	if(win){
 		wstyle=WS_BORDER | WS_CAPTION | WS_SYSMENU/* | WS_THICKFRAME*/ | WS_MINIMIZEBOX /*| WS_MAXIMIZEBOX */;
-		wsp_x=GetSystemMetrics(SM_CXDLGFRAME) * 2;
-		wsp_y=GetSystemMetrics(SM_CYDLGFRAME) * 2 + GetSystemMetrics(SM_CYCAPTION);
 	}
+	AdjustWindowRect(&rc, wstyle, FALSE);
 
     // Create the application's window
     HWND hWnd = CreateWindow(
@@ -193,8 +192,8 @@ HWND CreateMyWindow(BOOL win)
 		wstyle ,
 		0,
 		0,
-		g_DISPLAYWIDTH + wsp_x,
-		g_DISPLAYHEIGHT + wsp_y,
+		rc.right - rc.left,
+		rc.bottom - rc.top,
 		GetDesktopWindow(),
 		NULL,
 		wc.hInstance,
